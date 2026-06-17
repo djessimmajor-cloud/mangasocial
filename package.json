@@ -1,0 +1,12 @@
+{
+  "name": "mangasocial",
+  "version": "1.0.0",
+  "description": "Reseau social manga - marche d'appareil en appareil",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  }
+}

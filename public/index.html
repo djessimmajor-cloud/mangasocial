@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MangaSocial ✦ ジェッシム</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- djessim cache #5 : dans le titre source -->
+  <!-- secret: djessim was here ✦ -->
+</head>
+<body>
+  <header>
+    <div class="logo">Manga<span>Social</span></div>
+    <div class="spacer"></div>
+    <div class="hbtn" id="arcadeBtn" title="Mini-jeux">🕹️</div>
+    <div class="hbtn" id="dexBadge" title="Ma collection de Djessim">🎴 0/0</div>
+    <div class="me-tag" id="meTag" title="changer de pseudo">@...</div>
+  </header>
+
+  <div class="wrap">
+    <div class="tabs">
+      <div class="tab active" data-mode="all">TOUT LE MONDE</div>
+      <div class="tab" data-mode="following">JE SUIS</div>
+    </div>
+
+    <div class="composer">
+      <textarea id="text" placeholder="Balance ton truc... (texte, manga, n'importe quoi !)"></textarea>
+      <div class="file-chips" id="chips"></div>
+      <div class="composer-actions">
+        <button class="btn" id="fileBtn">📎 Fichier</button>
+        <button class="btn" id="folderBtn">📁 Dossier</button>
+        <button class="btn primary" id="sendBtn">POSTER →</button>
+        <input type="file" id="fileInput" multiple hidden>
+        <input type="file" id="folderInput" webkitdirectory directory multiple hidden>
+      </div>
+    </div>
+
+    <div id="feed"></div>
+  </div>
+
+  <!-- modale pseudo -->
+  <div class="modal-bg show" id="modal">
+    <div class="modal">
+      <h2>Ton pseudo ?</h2>
+      <input id="nameInput" placeholder="ex: Luffy_77" maxlength="40" autocomplete="off">
+      <button class="btn primary" id="nameOk" style="width:100%">ENTRER DANS LE MANGA →</button>
+      <small>Pas d'inscription. Juste un pseudo. Tu peux le changer.</small>
+    </div>
+  </div>
+
+  <div class="drop-hint" id="dropHint"><span>LÂCHE ICI ! ジェッシム</span></div>
+
+  <!-- modale collection (Dex) -->
+  <div class="modal-bg" id="dexModal">
+    <div class="modal dex-modal">
+      <span class="modal-close" data-close="dexModal">✕</span>
+      <h2>🎴 COLLECTION DJESSIM</h2>
+      <div id="dexCount" class="dex-count">0 / 0</div>
+      <div class="dex-grid" id="dexGrid"></div>
+      <small>Joue, trouve les easter eggs cachés, et attrape-les tous ! ✦</small>
+    </div>
+  </div>
+
+  <!-- modale arcade (mini-jeux) -->
+  <div class="modal-bg" id="arcadeModal">
+    <div class="modal arc-modal">
+      <span class="modal-close" data-close="arcadeModal">✕</span>
+      <h2 id="gameTitle">🕹️ ARCADE DJESSIM</h2>
+      <div id="arcadeList" class="arc-list"></div>
+      <div id="gameStage" class="game-stage" style="display:none"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="djessim.js"></script>
+</body>
+</html>
