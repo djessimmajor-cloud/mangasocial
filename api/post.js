@@ -1,10 +1,11 @@
 // POST /api/post  { author, text, files }
 const crypto = require('crypto');
-const { supabase, json } = require('./_lib/supabase');
+const { supabase, json, requireConfig } = require('./_lib/supabase');
 
 module.exports = async (req, res) => {
   if (req.method === 'OPTIONS') return json(res, 204, {});
   if (req.method !== 'POST') return json(res, 405, { error: 'method' });
+  if (!requireConfig(res)) return;
 
   const body = req.body || {};
   const author = (body.author || 'anonyme').toString().slice(0, 40);

@@ -1,9 +1,10 @@
 // POST /api/like  { id }
-const { supabase, json } = require('./_lib/supabase');
+const { supabase, json, requireConfig } = require('./_lib/supabase');
 
 module.exports = async (req, res) => {
   if (req.method === 'OPTIONS') return json(res, 204, {});
   if (req.method !== 'POST') return json(res, 405, { error: 'method' });
+  if (!requireConfig(res)) return;
 
   const id = (req.body && req.body.id || '').toString();
   if (!id) return json(res, 400, { error: 'id' });

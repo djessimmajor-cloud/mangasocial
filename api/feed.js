@@ -1,9 +1,10 @@
 // GET /api/feed?user=...&mode=all|following
-const { supabase, json } = require('./_lib/supabase');
+const { supabase, json, requireConfig } = require('./_lib/supabase');
 
 module.exports = async (req, res) => {
   if (req.method === 'OPTIONS') return json(res, 204, {});
   if (req.method !== 'GET') return json(res, 405, { error: 'method' });
+  if (!requireConfig(res)) return;
 
   const me = (req.query.user || '').toString();
   const mode = (req.query.mode || 'all').toString();

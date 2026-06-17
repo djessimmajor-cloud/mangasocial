@@ -2,7 +2,7 @@
 // Stocke dans Supabase Storage (bucket public 'mangasocial').
 const crypto = require('crypto');
 const path = require('path');
-const { supabase, BUCKET, json, readRawBody } = require('./_lib/supabase');
+const { supabase, BUCKET, json, readRawBody, requireConfig } = require('./_lib/supabase');
 
 // désactive le parsing auto pour récupérer le binaire brut
 module.exports.config = { api: { bodyParser: false } };
@@ -10,6 +10,7 @@ module.exports.config = { api: { bodyParser: false } };
 module.exports = async (req, res) => {
   if (req.method === 'OPTIONS') return json(res, 204, {});
   if (req.method !== 'POST') return json(res, 405, { error: 'method' });
+  if (!requireConfig(res)) return;
 
   try {
     const buf = await readRawBody(req);
